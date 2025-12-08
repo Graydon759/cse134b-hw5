@@ -178,17 +178,35 @@ footer{
     transform: translate(-50%, -50%);
 }
 
-#fun-project-cards {
-  padding-inline: min(5vw, 3rem);
-  padding-block: 2rem 3rem;
+/* Projects page: buttons and card grid */
+
+.project-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
-.fun-card-grid {
+.project-buttons button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--nav_bar_boarder_and_hover_color);
+  background-color: var(--nav_bar_background_color);
+  color: var(--text_color);
+  cursor: pointer;
+}
+
+.project-buttons button:hover {
+  background-color: var(--nav_bar_boarder_and_hover_color);
+}
+
+.project-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
+
 
 html{
     font-size: 100%;

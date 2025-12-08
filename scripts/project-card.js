@@ -1,28 +1,62 @@
+// project-card.js
+// Custom element for my project cards (CSE 134B)
+// I rewrote this a few times so sorry if the structure is weird.
+
 class ProjectCard extends HTMLElement {
+
     constructor() {
       super();
+      this.root = this.attachShadow({ mode: "open" });
+    }
   
-      const shadow = this.attachShadow({ mode: "open" });
+    // I only want to re-render when these attributes are touched
+    static get observedAttributes() {
+      return [
+        "title",
+        "description",
+        "image-src",
+        "image-alt",
+        "href",
+        "date",
+        "tags"
+      ];
+    }
   
-      const title = this.getAttribute("title") || "Project title";
-      const description =
-        this.getAttribute("description") ||
-        "Short description of the project goes here.";
-      const href = this.getAttribute("href") || "#";
-      const imageSrc =
-        this.getAttribute("image-src") ||
-        "https://via.placeholder.com/600x300?text=Project+Preview";
-      const imageAlt =
-        this.getAttribute("image-alt") || `Screenshot of ${title}`;
-      const date = this.getAttribute("date") || "";
-      const tags = this.getAttribute("tags") || "";
+    connectedCallback() {
+      // first time it appears on the page
+      this.update();
+    }
   
-      shadow.innerHTML = `
+    attributeChangedCallback() {
+      // whenever attributes change after being added
+      this.update();
+    }
+  
+    // convenience helper so I don't repeat null checks everywhere
+    readAttr(name, fallback = "") {
+      const v = this.getAttribute(name);
+      return v !== null ? v : fallback;
+    }
+  
+    update() {
+      // pulling attributes w/ some default values
+      const title   = this.readAttr("title", "Untitled");
+      const desc    = this.readAttr("description", "No description...");
+      const imgSrc  = this.readAttr("image-src", "images/placeholder.png");
+      const imgAlt  = this.readAttr("image-alt", title);
+      const link    = this.readAttr("href", "#");
+      const date    = this.readAttr("date", "");
+      const tags    = this.readAttr("tags", "");
+  
+      // tags could be "something · something else"
+      let tagList = [];
+      if (tags.length > 0) {
+        tagList = tags.split("·").map(t => t.trim()).filter(Boolean);
+      }
+  
+      // NOTE: CSS is kept simple because the site already defines vars.
+      this.root.innerHTML = `
         <style>
-          :host {
-            display: block;
-          }
-  
           .card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -30,77 +64,73 @@ class ProjectCard extends HTMLElement {
             padding: var(--card-padding);
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
-            color: var(--card-text-color);
+            gap: .75rem;
           }
   
-          .card-media img {
+          .thumb img {
             width: 100%;
             height: 180px;
             object-fit: cover;
-            border-radius: calc(var(--card-radius) - 0.25rem);
-            display: block;
+            border-radius: calc(var(--card-radius) - 4px);
           }
   
-          .card-title {
-            font-size: var(--card-title-size);
+          h2 {
             margin: 0;
+            font-size: var(--card-title-size);
             color: var(--card-text-color);
           }
   
-          .card-description {
+          p {
             margin: 0;
             color: var(--card-muted-color);
-            line-height: 1.5;
           }
   
-          .card-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            color: var(--card-muted-color);
+          .meta {
             list-style: none;
             padding: 0;
-            margin: 0.25rem 0 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            font-size: .85rem;
           }
   
-          .card-meta li::before {
+          .meta li::before {
             content: "• ";
           }
   
-          .card-link {
+          a {
             margin-top: auto;
-            align-self: flex-start;
+            color: var(--card-link-color);
             text-decoration: none;
             font-weight: 600;
-            color: var(--card-link-color);
           }
   
-          .card-link:hover,
-          .card-link:focus-visible {
+          a:hover {
             text-decoration: underline;
           }
         </style>
   
         <article class="card">
-          <picture class="card-media">
-            <img src="${imageSrc}" alt="${imageAlt}" loading="lazy">
-          </picture>
-  
-          <div class="card-body">
-            <h2 class="card-title">${title}</h2>
-            <p class="card-description">${description}</p>
-  
-            <ul class="card-meta">
-              ${date ? `<li>${date}</li>` : ""}
-              ${tags ? `<li>${tags}</li>` : ""}
-            </ul>
-  
-            <a class="card-link" href="${href}" target="_blank" rel="noopener">
-              Learn more →
-            </a>
+          <div class="thumb">
+            <img src="${imgSrc}" alt="${imgAlt}">
           </div>
+  
+          <h2>${title}</h2>
+          <p>${desc}</p>
+  
+          <ul class="meta">
+            ${date ? `<li>${date}</li>` : ""}
+            ${
+              tagList.length > 0
+                ? tagList.map(t => `<li>${t}</li>`).join("")
+                : ""
+            }
+          </ul>
+  
+          <a href="${link}" target="_blank" rel="noopener noreferrer">
+            Learn more →
+          </a>
         </article>
       `;
     }
