@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang = "en">
+    <head>
+	    <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Page to add to project cards local storage">
+        <meta name="keywords" content="HTML, CSS, JavaScript">
+        <meta name="author" content="Graydon L">
+        <title>Manage Projects - Portfolio</title>
+        <link href="images/favicon.ico" rel="icon">
+        <link href="styles/main.css" rel="stylesheet">
+        <script src="scripts/site.js" defer></script>
+        <script src="scripts/project-crud.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav class="navigation_bar">
+                <ul>
+                    <li class="navigation_item"><a href="index.html">Home</a></li>
+                    <li class="navigation_item"><a href="projects.html">Projects</a></li>
+                    <li class="navigation_item"><a href="contact.html">Contact Me</a></li>
+                    <li class="navigation_item"><a href="fun.html">Fun</a></li>
+                    <li class="navigation_item"><a href="experiments.html">Experiments</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" hidden type="button" aria-pressed="false">
+                Switch to Dark Theme
+            </button>
+            <noscript>
+                <p style="font-size:0.85rem;">
+                    Theme toggle requires JavaScript. Default light theme is shown.
+                </p>
+            </noscript>
+        </header>
+        <main>
+            <h1>Manage Local Projects</h1>
+            <p>
+              These forms edit the projects stored in <code>localStorage</code> under 
+              <code>cse134b-projects-local</code>. After changes, go back to <strong>Projects</strong> and click “Load Local” to see
+              the updated cards.
+            </p>
+      
+            <section>
+                <h2>Current local projects</h2>
+                <ul id="project-list"></ul>
+            </section>
+      
+            <section>
+                <h2>Create new project</h2>
+                <form id="create-form">
+                    <label>Title:<input name="title" required />
+                    </label>
+                    <br />
+                    <label>Description:<textarea name="description" required></textarea>
+                    </label>
+                    <br />
+                    <label>Image URL:<input name="imageSrc"placeholder="images/placeholder.png"/>
+                    </label>
+                    <br />
+                    <label>Link (href):<input name="href" placeholder="https://github.com/Graydon759"/>
+                    </label>
+                    <br />
+                    <label> Date: <input name="date" placeholder="Fall 2025" /></label>
+                    <br />
+                    <label>Tags (separated by ·):<input name="tags" placeholder="JS · Web · Fun"/>
+                    </label>
+                    <br />
+                    <button type="submit">Create project</button>
+                </form>
+            </section>
+      
+            <!-- Update form -->
+            <section>
+                <h2>Update existing project</h2>
+                <form id="update-form">
+                    <label>Choose project:
+                        <select id="update-index" name="index"></select>
+                    </label>
+                    <p style="font-size: 0.9rem">
+                    Fill any fields you want to change. Leave others blank
+                    to keep them the same.
+                    </p>
+                    <label>Title:<input name="title" />
+                    </label>
+                    <br />
+                    <label>Description:<textarea name="description"></textarea>
+                    </label>
+                    <br />
+                    <label>Image URL:<input name="imageSrc" />
+                    </label>
+                    <br />
+                    <label>Link (href):<input name="href" />
+                    </label>
+                    <br />
+                    <label>Date:<input name="date" />
+                    </label>
+                    <br />
+                    <label>Tags:<input name="tags" />
+                    </label>
+                    <br />
+                    <button type="submit">Update project</button>
+                </form>
+            </section>
+      
+            <!-- Delete form -->
+            <section>
+                <h2>Delete project</h2>
+                <form id="delete-form">
+                    <label>
+                    Choose project to delete:
+                    <select id="delete-index" name="index"></select>
+                    </label>
+                    <button type="submit">Delete project</button>
+                </form>
+            </section>
+          </main>
+        <footer>
+            <hr/>
+            <p><small>This page was made with &hearts; by Graydon Leongkaye</small></p>
+        </footer>
+    </body>
+</html>
