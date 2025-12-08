@@ -211,6 +211,88 @@ footer{
 html{
     font-size: 100%;
 }
+
+/* Manage Projects and other forms */
+
+main > h1 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+main > p {
+  margin-bottom: 1.5rem;
+  max-width: 42rem;
+}
+
+/* Wrap each manage-projects section in a soft "card" */
+main section {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--nav_bar_boarder_and_hover_color);
+  background-color: color-mix(
+    in srgb,
+    var(--background_color) 94%,
+    black 6%
+  );
+}
+
+/* List of current projects */
+#project-list {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+#project-list li {
+  margin-bottom: 0.25rem;
+}
+
+/* Forms: labels, inputs, selects, textareas */
+
+form label {
+  display: block;
+  font-weight: 500;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+form input,
+form textarea,
+form select {
+  display: block;
+  margin-top: 0.25rem;
+  width: 100%;
+  max-width: 30rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--nav_bar_boarder_and_hover_color);
+  background-color: var(--background_color);
+  color: var(--text_color);
+  font: inherit;
+}
+
+form textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+/* Buttons in forms */
+
+form button {
+  margin-top: 0.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--nav_bar_boarder_and_hover_color);
+  background-color: var(--nav_bar_background_color);
+  color: var(--text_color);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+form button:hover {
+  background-color: var(--nav_bar_boarder_and_hover_color);
+}
+
 /* For phones */
 @media (max-width: 599px) {
     body { line-height: 1.6; }
