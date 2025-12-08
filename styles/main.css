@@ -8,6 +8,15 @@
     --nav_bar_boarder_and_hover_color: rgba(15,23,42,0.12);
     --nav_bar_accent: color(srgb 0.1 0.1 0.5);     /* bluish link */
     --fig_caption_text: rgba(55,65,81,0.8);        /* slate-ish */
+
+    --card-bg: white;
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-radius: 1rem;
+    --card-padding: 1rem;
+    --card-title-size: 1.1rem;
+    --card-text-color: #111827;
+    --card-muted-color: #4b5563;
+    --card-link-color: #2563eb;
 }
 
 /* Dark theme */
@@ -18,21 +27,20 @@ html[data-theme="dark"] {
     --nav_bar_boarder_and_hover_color: rgba(255,255,255,0.1);
     --nav_bar_accent: color(srgb 0.2 0.2 0.7);
     --fig_caption_text: rgba(255,255,255,0.6);
+
+    --card-bg: #020617;
+    --card-border: rgba(148, 163, 184, 0.4);
+    --card-text-color: #e5e7eb;
+    --card-muted-color: #9ca3af;
+    --card-link-color: #38bdf8;
 }
 
-/* Keep your @property if you want the animation support */
 @property --text_color{
     syntax: "<color>";
     inherits: true;
     initial-value: rgba(255,255,255,0.72);
 }
 
-
-@property --text_color{
-    syntax: "<color>";
-    inherits: true;
-    initial-value: rgba(255,255,255,0.72);
-}
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
@@ -168,6 +176,18 @@ footer{
     top:50%;
     left: 50%;
     transform: translate(-50%, -50%);
+}
+
+#fun-project-cards {
+  padding-inline: min(5vw, 3rem);
+  padding-block: 2rem 3rem;
+}
+
+.fun-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
 html{
